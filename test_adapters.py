@@ -45,11 +45,6 @@ class AdapterTests(unittest.TestCase):
             path.write_text(json.dumps(data),encoding="utf-8")
             with self.assertRaises(c.ContractError):c.metadata_results(path,Path(directory),"sbom","subject")
 
-    def test_arrow_return_regex_body_is_opaque(self):
-        tokens = c._js_tokens("const pattern = () => /const image = require('sharp'); image(input)/;")
-        self.assertIn("@regex", [value for value, _ in tokens])
-        self.assertNotIn("require", [value for value, _ in tokens])
-
     def test_elf32_64_endianness_and_loader_hints_never_establish_mitigation(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "node.elf"
@@ -199,7 +194,12 @@ class AdapterTests(unittest.TestCase):
             self.assertEqual({"candidate"}, {e["state"] for e in row["evidence"]})
             self.assertEqual("unknown", row["mitigation"]["state"])
             self.assertEqual([2, 3, 3], [e["line"] for e in row["evidence"]])
-            for text in ["// sharp(input);", "const text=\"require('sharp'); image(input)\";", "import image from 'other'; image(input);"]:
+            lookalikes = [
+                "// sharp(input);", "const text=\"require('sharp'); image(input)\";",
+                "import image from 'other'; image(input);",
+                "const pattern = () => /const image = require('sharp'); image(input)/;",
+            ]
+            for text in lookalikes:
                 path.write_text(text, encoding="utf-8")
                 _, out, _ = self.cli("--source", str(path), "--evidence-root", directory)
                 self.assertEqual("unknown", json.loads(out)["results"][0]["evidence"][0]["state"])
