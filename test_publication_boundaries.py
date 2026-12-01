@@ -9,12 +9,8 @@ import tempfile
 import unittest
 from unittest import mock
 import sharp_rsvg_rce_check as c
-VERSION_FIELD = 'unused'
-FIXED = '0.35.5'
 
 BASE_ARGS = ['--library-source', 'bundled', '--sharp-version', '0.35.5']
-
-UNCERTAIN_ARGS = BASE_ARGS
 
 class PublicationBoundaryTests(unittest.TestCase):
     def run_cli(self,*args):
@@ -83,17 +79,19 @@ class PublicationBoundaryTests(unittest.TestCase):
                         committed = []
                         def publish(src, dst):
                             calls.append(True)
-                            committed.append(Path(src).read_bytes())
+                            staged = Path(src).read_bytes()
                             original(src, dst)
+                            committed.append(staged)
                             raise KeyboardInterrupt
                         def stat(path, *args, **kwargs):
-                            if kwargs.get('follow_symlinks') is False and Path(path) == target:
+                            # Keep preflight metadata reads real until publication succeeds.
+                            if committed and kwargs.get('follow_symlinks') is False and Path(path) == target:
                                 if failure == 'second_interrupt':
                                     raise KeyboardInterrupt
                                 raise OSError(5, 'synthetic metadata failure')
                             return original_stat(path, *args, **kwargs)
                         with mock.patch.object(c.os, attribute, publish), mock.patch.object(c.os, 'stat', stat):
-                            code, out, err = self.run_cli(*UNCERTAIN_ARGS, '--format', fmt, '--output', str(target), *(['--force'] if force else []))
+                            code, out, err = self.run_cli(*BASE_ARGS, '--format', fmt, '--output', str(target), *(['--force'] if force else []))
                         self.assertEqual(130, code)
                         self.assertEqual('', out)
                         self.assertEqual(1, len(calls))
@@ -116,7 +114,7 @@ class PublicationBoundaryTests(unittest.TestCase):
                         raise KeyboardInterrupt
                     return original(src, dst)
                 with mock.patch.object(c.os, attribute, publish):
-                    code, _, _ = self.run_cli(*UNCERTAIN_ARGS, '--format', 'json', '--output', str(target), *(['--force'] if force else []))
+                    code, _, _ = self.run_cli(*BASE_ARGS, '--format', 'json', '--output', str(target), *(['--force'] if force else []))
                 self.assertEqual(130, code)
                 self.assertEqual(2, len(calls))
                 self.assertFalse(json.loads(target.read_text())['complete'])
