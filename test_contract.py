@@ -222,14 +222,6 @@ class RuleAndReportTests(unittest.TestCase):
         self.assertEqual(row["complete"], "False")
         self.assertIn("input limit reached", row["limitations"])
 
-    def test_empty_incomplete_csv_has_explicit_summary_record(self):
-        value = contract.make_report("synthetic-check", "0.1.0", "synthetic-1", "2026-10-23", [],
-                                     complete=False, limitations=["No inputs completed before interruption"])
-        row = next(csv.DictReader(io.StringIO(contract.render_csv(value))))
-        self.assertEqual(row["record_type"], "summary")
-        self.assertEqual(row["complete"], "False")
-        self.assertIn("interruption", row["limitations"])
-
     def test_logo_is_bounded_raster_and_embedded_without_network(self):
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "logo.png"

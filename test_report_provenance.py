@@ -33,16 +33,19 @@ class ProvenanceTests(unittest.TestCase):
         expected = dict(tool=c.TOOL_NAME, tool_version=c.TOOL_VERSION, executable_sha256=DIGEST,
                         generated_at=STAMP, rules_snapshot_id=c.SNAPSHOT_ID,
                         rules_sha256=c.snapshot_digest(c.RULE_SNAPSHOT), rules_as_of=c.RULE_DATE)
+        rendered = c.render_html(report)
         for key, value in expected.items():
             self.assertEqual(value, row[key])
-            self.assertIn(value, c.render_html(report))
+            self.assertIn(value, rendered)
         self.assertEqual('not_tested', row['exploitability'])
 
     def test_empty_incomplete_and_formula_safe_summary(self):
-        report = self.report(complete=False)
+        limit = 'No inputs completed before interruption'
+        report = self.report(complete=False, limitations=[limit])
         report['tool']['version'] = '=synthetic'
-        row = next(csv.DictReader(io.StringIO(c.render_csv(report))))
+        row, = csv.DictReader(io.StringIO(c.render_csv(report)))
         self.assertEqual('summary', row['record_type'])
+        self.assertEqual([limit], json.loads(row['limitations']))
         self.assertEqual('False', row['complete'])
         self.assertEqual("'=synthetic", row['tool_version'])
         self.assertEqual(STAMP, row['generated_at'])
