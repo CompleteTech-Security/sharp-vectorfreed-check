@@ -1,0 +1,88 @@
+{
+ "evidence": {
+  "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
+  "inputs": {
+   "description": "Offline Sharp / librsvg evidence checker for CVE-2026-96889. Sharp and librsvg version and build evidence. Standalone Python; JSON/CSV/HTML reports; no exploit payloads.",
+   "icon_sha256": "82f945e0a90ad77d0e483f08a928b904cca8cbe24c6d52e1497a1aefa1f35826",
+   "language": "Python",
+   "license": "AGPL-3.0",
+   "override_sha256": null,
+   "owner": "CompleteTech-Security",
+   "repo": "sharp-vectorfreed-check",
+   "topics": [
+    "cli",
+    "cve-2026-96889",
+    "evidence-based",
+    "html-report",
+    "offline",
+    "python",
+    "security",
+    "security-audit",
+    "security-tools",
+    "sharp"
+   ],
+   "type": "security-check",
+   "visibility": "public"
+  },
+  "missing": [
+   "generation:docs/images/card.svg",
+   "record:docs/images/banner.png",
+   "staged:docs/images/card.svg"
+  ],
+  "outputs": {
+   "README.md": {
+    "sha256": "13028fa94ad453a1ab03ca51f9dd5d2057e11cc0b1aaa07da5b5356bf04ce79b"
+   },
+   "docs/images/banner.png": {
+    "sha256": "ced14c5d4c5cdd9178f66de87af2d87d0d2c2227873be92ef10b1ae5f24d232c"
+   },
+   "docs/images/card.svg": {
+    "sha256": "e1a6d4b05d678e4567cc56953b375d372ec1cfbc6974f210c42f78f61a2ecbba"
+   },
+   "docs/images/report-light.png": {
+    "sha256": "41aba4d707a0efd5323a2ad2c75a29006a7ad5f96529de63d6a9825d8b1876f1"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "outputs": {
+  "card.svg": {
+   "bytes": 27354,
+   "fingerprint": "6a4c232e97e53ae79d221bd630e78e4c43622b30a1e2c06987d1350dee2c01d5",
+   "repository_id": 1431647732,
+   "sha256": "e1a6d4b05d678e4567cc56953b375d372ec1cfbc6974f210c42f78f61a2ecbba",
+   "staged_description": {
+    "live_description_sha256": "085e17e21306759dd7dd216b66004bc89ed9259b5f016dffa531614c37da3f88",
+    "sha256": "e22a341530f10faa14bffefddd1b2b0377efd48d8edd2c6d6090769566821f5e",
+    "text": "Check reported Sharp / librsvg evidence for CVE-2026-96889 with the CompleteTech LLC checker."
+   }
+  }
+ },
+ "provenance": {
+  "fingerprint": "b0863de3013991525c6bba7a2f5d81a1b54926dd00ac4481260b27bbe3b4b38d",
+  "first_run_at": "2026-12-02T08:39:24Z",
+  "last_changed_at": "2026-12-02T08:39:24Z",
+  "last_run_at": "2026-12-02T08:39:24Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "docs/images/banner.png",
+   "docs/images/card.svg",
+   "docs/images/report-light.png"
+  ],
+  "target": {
+   "id": "CompleteTech-Security/sharp-vectorfreed-check",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
