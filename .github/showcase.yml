@@ -1,0 +1,5 @@
+for: CompleteTech-Security/sharp-vectorfreed-check
+subtitle: Sharp and librsvg SVG decoding memory flaw
+chips:
+  key:
+  - Fixed in Sharp 0.35.5

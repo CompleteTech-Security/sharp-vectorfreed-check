@@ -1,0 +1,151 @@
+{
+ "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+ "evidence": {
+  "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+  "inputs": {
+   "description": "Check Sharp and librsvg versions for CVE-2026-96889 (SVG memory flaw) offline, with CompleteTech LLC reports.",
+   "icon_sha256": "410b392191745ca0430c566823a03357cfacbbfd17e6a5efe93b9d627617196c",
+   "language": "Python",
+   "license": "AGPL-3.0",
+   "override_sha256": "74b06571e08cadb2a54d3c31d6134e7337fc224d00ea17db10b3d76d4d66c34a",
+   "owner": "CompleteTech-Security",
+   "repo": "sharp-vectorfreed-check",
+   "topics": [
+    "cli",
+    "cve-2026-96889",
+    "evidence-based",
+    "html-report",
+    "offline",
+    "python",
+    "security",
+    "security-audit",
+    "security-tools",
+    "sharp"
+   ],
+   "type": "security-check",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "97479dac3880dbeec486b2e2575a2ad563adeefbac60be9f7a323288b49646ab"
+   },
+   "docs/images/banner.png": {
+    "sha256": "1eaebc962fc10b2c79ea18eb280d87010f8f8d637778da66ffac286e2dbe84f1"
+   },
+   "docs/images/card.svg": {
+    "sha256": "83efac22d9cbb75f2a89f4a33c4f373351b030d70914f1a7ec5dfebfafadcd17"
+   },
+   "docs/images/report-light.png": {
+    "sha256": "41aba4d707a0efd5323a2ad2c75a29006a7ad5f96529de63d6a9825d8b1876f1"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "f2babfb4d3c7671786eb9d027cabe1bf6804f11f2d3dd53deab565ac073897c0",
+ "inputs": {
+  "description": "Check Sharp and librsvg versions for CVE-2026-96889 (SVG memory flaw) offline, with CompleteTech LLC reports.",
+  "icon_sha256": "410b392191745ca0430c566823a03357cfacbbfd17e6a5efe93b9d627617196c",
+  "language": "Python",
+  "license": "AGPL-3.0",
+  "override_sha256": "74b06571e08cadb2a54d3c31d6134e7337fc224d00ea17db10b3d76d4d66c34a",
+  "owner": "CompleteTech-Security",
+  "repo": "sharp-vectorfreed-check",
+  "topics": [
+   "cli",
+   "cve-2026-96889",
+   "evidence-based",
+   "html-report",
+   "offline",
+   "python",
+   "security",
+   "security-audit",
+   "security-tools",
+   "sharp"
+  ],
+  "type": "security-check",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 140507,
+   "chips": [
+    {
+     "box": [
+      520,
+      240.1,
+      218.8,
+      38
+     ],
+     "kind": "key",
+     "source": "override",
+     "text": "Fixed in Sharp 0.35.5"
+    },
+    {
+     "box": [
+      750.8,
+      240.1,
+      96.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "meta",
+     "text": "Python"
+    },
+    {
+     "box": [
+      858.9,
+      240.1,
+      254.3,
+      38
+     ],
+     "kind": "attr",
+     "source": "license",
+     "text": "AGPL-3.0 or commercial"
+    }
+   ],
+   "fingerprint": "f2babfb4d3c7671786eb9d027cabe1bf6804f11f2d3dd53deab565ac073897c0",
+   "icon_source": "repo",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1431647732,
+   "scale": 2,
+   "sha256": "1eaebc962fc10b2c79ea18eb280d87010f8f8d637778da66ffac286e2dbe84f1"
+  },
+  "card.svg": {
+   "bytes": 27586,
+   "fingerprint": "f2babfb4d3c7671786eb9d027cabe1bf6804f11f2d3dd53deab565ac073897c0",
+   "repository_id": 1431647732,
+   "sha256": "83efac22d9cbb75f2a89f4a33c4f373351b030d70914f1a7ec5dfebfafadcd17"
+  }
+ },
+ "provenance": {
+  "fingerprint": "f2babfb4d3c7671786eb9d027cabe1bf6804f11f2d3dd53deab565ac073897c0",
+  "first_run_at": "2026-12-28T23:09:40Z",
+  "last_changed_at": "2026-12-28T23:09:40Z",
+  "last_run_at": "2026-12-28T23:09:40Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "docs/images/banner.png",
+   "docs/images/card.svg",
+   "docs/images/report-light.png"
+  ],
+  "target": {
+   "id": "CompleteTech-Security/sharp-vectorfreed-check",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
